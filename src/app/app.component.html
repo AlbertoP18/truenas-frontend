@@ -1,0 +1,18 @@
+<main class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>TrueNAS Parcial API</h1>
+    <p>Suba archivos sin problemas a través de 4 protocolos de almacenamiento diferentes de forma segura.</p>
+  </header>
+
+  <section class="cards-grid">
+    @for (protocol of protocols; track protocol.id) {
+      <app-upload-card 
+        [protocol]="protocol.id"
+        [title]="protocol.title"
+        [description]="protocol.description"
+        [icon]="protocol.icon"
+        [themeColor]="protocol.themeColor">
+      </app-upload-card>
+    }
+  </section>
+</main>

@@ -1,0 +1,54 @@
+<div class="card card-theme" [style.--theme-color]="themeColor" [class.dragging]="isDragging">
+  <div class="card-header">
+    <div class="icon-container" [style.color]="themeColor">{{icon}}</div>
+    <div class="header-text">
+      <h3>{{title}}</h3>
+      <p>{{description}}</p>
+    </div>
+  </div>
+
+  <div class="upload-zone"
+       (dragover)="onDragOver($event)"
+       (dragleave)="onDragLeave($event)"
+       (drop)="onDrop($event)"
+       (click)="fileInput.click()">
+       
+    <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none;">
+    <div class="upload-content">
+      <span class="upload-icon">📁</span>
+      <p *ngIf="!selectedFile">Arrastra y suelta el archivo aquí o haz clic para examinar</p>
+      <div *ngIf="selectedFile" class="selected-file">
+        <span class="file-name">{{selectedFile.name}}</span>
+        <span class="file-size">{{(selectedFile.size / 1024).toFixed(1)}} KB</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions" *ngIf="selectedFile">
+    <button class="btn btn-secondary" (click)="clearFile()" [disabled]="status === 'uploading'">Limpiar</button>
+    <button class="btn btn-primary" (click)="upload()" [disabled]="status === 'uploading'" [style.backgroundColor]="themeColor">
+      <ng-container *ngIf="status === 'uploading'">
+        {{ progress < 100 ? 'Subiendo ' + progress + '%' : 'Guardando en NAS (100%)...' }}
+      </ng-container>
+      <ng-container *ngIf="status !== 'uploading'">Subir Archivo</ng-container>
+    </button>
+  </div>
+
+  <div class="progress-bar-container" *ngIf="status === 'uploading'">
+    <div class="progress-bar" [style.width.%]="progress" [style.backgroundColor]="themeColor"></div>
+  </div>
+
+  <div class="result-container" *ngIf="status === 'success' || status === 'error'">
+    <div class="result-header" [class.success]="status === 'success'" [class.error]="status === 'error'">
+      <span class="status-icon" *ngIf="status === 'success'">✅</span>
+      <span class="status-icon" *ngIf="status === 'error'">❌</span>
+      <span>{{ status === 'success' ? ' Subida Exitosa' : 'Subida Fallida' }}</span>
+    </div>
+    
+    <div class="api-response">
+      <h4>Respuesta de la API:</h4>
+      <pre><code>{{ apiResponse | json }}</code></pre>
+      <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+    </div>
+  </div>
+</div>
